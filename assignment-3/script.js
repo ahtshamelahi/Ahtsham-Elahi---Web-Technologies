@@ -5,11 +5,24 @@ let toastTimer = null;
 
 const formatPrice = (amount) => `Rs.${amount.toLocaleString("en-US")}`;
 
+const resolveImagePath = (imagePath) => {
+  if (!imagePath) return "./images/watch1.jpg";
+  if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    return imagePath;
+  }
+  const cleaned = imagePath.replace(/^\.?\//, "");
+  return cleaned.startsWith("images/") ? `./${cleaned}` : `./images/${cleaned}`;
+};
+
 const loadCartFromStorage = () => {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map((item) => ({
+      ...item,
+      image: resolveImagePath(item.image),
+    }));
   } catch (error) {
     console.error("Failed to read cart from localStorage:", error);
     return [];
@@ -74,7 +87,7 @@ const addToCart = (productId, triggerBtn = null) => {
         id: product.id,
         name: product.name,
         price: product.price,
-        image: product.image,
+        image: resolveImagePath(product.image),
         badge: product.badge,
         quantity: 1,
       },
@@ -111,7 +124,7 @@ const createProductCard = (product) => {
         <a href="#${product.id}" class="product-card-link">
           <div class="card-badge">${product.badge}</div>
           <div class="product-img-wrapper">
-            <img src="${product.image}" alt="${product.alt}">
+            <img src="${resolveImagePath(product.image)}" alt="${product.alt}">
           </div>
           <div class="card-info">
             <div class="card-title-row">
@@ -146,7 +159,7 @@ const createProductCard = (product) => {
 const createProductDetail = (product) => `
   <div class="pd" id="${product.id}">
     <a href="#home" class="pd-back">&#8592; Back</a>
-    <img src="${product.image}" alt="${product.name}">
+    <img src="${resolveImagePath(product.image)}" alt="${product.name}">
     <div class="pd-info">
       <span class="pd-badge">${product.badge}</span>
       <h1>${product.name}</h1>
