@@ -1,0 +1,15 @@
+body {
+    background-color: #f0f0f0;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1 {
+    color: blue;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+}
