@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 3 - Drill 2: Live Product Search</title>
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --primary: #2563eb;
+            --surface: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-nav {
+            background-color: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .top-nav a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .top-nav a:hover {
+            background-color: var(--surface);
+            color: var(--text);
+        }
+
+        .top-nav a.active {
+            background-color: #eff6ff;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            width: 100%;
+            max-width: 480px;
+            padding: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            background-color: #eff6ff;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .search-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.98rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .result-count {
+            margin: 0.9rem 0 0.65rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .product-list {
+            list-style: none;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .product-list li {
+            padding: 0.7rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+            background-color: var(--card);
+        }
+
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-list li:nth-child(even) {
+            background-color: var(--surface);
+        }
+
+        .empty-state {
+            padding: 1.25rem;
+            text-align: center;
+            color: var(--muted);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top-nav" aria-label="Lab 3 Drills">
+        <a href="quantity-stepper.html">1. Quantity Stepper</a>
+        <a href="live-search.html" class="active" aria-current="page">2. Live Search</a>
+        <a href="email-validation.html">3. Email Validation</a>
+    </nav>
+
+    <main>
+        <section class="card" aria-labelledby="drill-title">
+            <span class="badge">Lab 3 · Drill 2</span>
+            <h1 id="drill-title">Live Product Search</h1>
+            <p class="subtitle">Type below to filter the 10 hardcoded products instantly without reloading.</p>
+
+            <form id="searchForm">
+                <label for="searchInput" class="search-label">Search Products</label>
+                <input type="search" id="searchInput" class="search-input" placeholder="e.g., Wireless, Monitor, USB..."
+                    autocomplete="off">
+            </form>
+
+            <p id="resultCount" class="result-count" aria-live="polite"></p>
+            <ul id="productList" class="product-list"></ul>
+            <p id="emptyState" class="empty-state" hidden>No matching products found.</p>
+        </section>
+    </main>
+
+    <script>
+        const products = [
+            "Wireless Bluetooth Headphones",
+            "Mechanical Gaming Keyboard",
+            "Ergonomic Wireless Mouse",
+            "27-Inch 4K Monitor",
+            "USB-C Multiport Hub",
+            "Laptop Cooling Stand",
+            "Noise-Cancelling Earbuds",
+            "Portable SSD 1TB",
+            "1080p HD Webcam",
+            "LED Desk Lamp"
+        ];
+
+        const searchForm = document.getElementById("searchForm");
+        const searchInput = document.getElementById("searchInput");
+        const resultCount = document.getElementById("resultCount");
+        const productList = document.getElementById("productList");
+        const emptyState = document.getElementById("emptyState");
+
+        function renderProducts(filterText = "") {
+            const query = filterText.trim().toLowerCase();
+            const filtered = products.filter((product) =>
+                product.toLowerCase().includes(query)
+            );
+
+            productList.innerHTML = "";
+            resultCount.textContent = `Showing ${filtered.length} of ${products.length} products`;
+
+            if (filtered.length === 0) {
+                productList.hidden = true;
+                emptyState.hidden = false;
+                return;
+            }
+
+            productList.hidden = false;
+            emptyState.hidden = true;
+
+            filtered.forEach((product) => {
+                const li = document.createElement("li");
+                li.textContent = product;
+                productList.appendChild(li);
+            });
+        }
+
+        // Prevent page reload if the user presses Enter inside the search input
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+        });
+
+        searchInput.addEventListener("input", () => {
+            renderProducts(searchInput.value);
+        });
+
+        renderProducts();
+    </script>
+</body>
+
+</html>
+
