@@ -204,7 +204,7 @@ const setupCheckoutForm = () => {
     });
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const confirmationEl = document.getElementById("order-confirmation");
@@ -230,20 +230,50 @@ const setupCheckoutForm = () => {
       return;
     }
 
-    const customerName = document
-      .getElementById(VALIDATION_RULES.name.inputId)
-      .value.trim();
-    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const totalAmount = cart.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      window.location.href = "login.html?next=cart.html";
+      return;
+    }
 
-    cart = [];
-    saveCartToStorage();
-    renderCartPage();
-    form.reset();
-    showOrderConfirmation(customerName, totalItems, totalAmount);
+    const delivery = Object.fromEntries(
+      Object.entries(VALIDATION_RULES).map(([key, rule]) => [
+        key,
+        document.getElementById(rule.inputId).value.trim(),
+      ])
+    );
+    const items = cart.map((item) => ({ productId: item.id, quantity: item.quantity }));
+    const submitBtn = document.getElementById("checkout-submit-btn");
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ items, delivery }),
+      });
+      const data = await response.json();
+
+      if (response.status === 401) {
+        localStorage.removeItem(TOKEN_KEY);
+        window.location.href = "login.html?next=cart.html";
+        return;
+      }
+      if (!response.ok) throw new Error(data.message);
+
+      const totalItems = data.items.reduce((sum, item) => sum + item.quantity, 0);
+      cart = [];
+      saveCartToStorage();
+      renderCartPage();
+      form.reset();
+      showOrderConfirmation(delivery.name, totalItems, data.total);
+    } catch (error) {
+      submitBtn.disabled = false;
+      alert(`Order failed: ${error.message}`);
+    }
   });
 };
 

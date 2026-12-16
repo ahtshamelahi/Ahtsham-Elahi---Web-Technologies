@@ -5,11 +5,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 const products = [
-    { id: 1, name: "Wireless Bluetooth Headphones", price: 59.99 },
-    { id: 2, name: "Mechanical Gaming Keyboard", price: 74.99 },
-    { id: 3, name: "Ergonomic Wireless Mouse", price: 29.99 },
-    { id: 4, name: "27-Inch 4K Monitor", price: 279.99 },
-    { id: 5, name: "USB-C Multiport Hub", price: 34.99 }
+    { id: 1, name: "Headphones", price: 59.99 },
+    { id: 2, name: "Gaming Keyboard", price: 74.99 },
+    { id: 3, name: "Wireless Mouse", price: 29.99 },
+    { id: 4, name: "4K Monitor", price: 279.99 },
+    { id: 5, name: "Multiport Hub", price: 34.99 }
 ];
 
 // Serves the HTML page

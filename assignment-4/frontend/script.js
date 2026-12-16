@@ -195,9 +195,9 @@ const loadProducts = async () => {
   if (!categoryContainers.length) return;
 
   try {
-    const response = await fetch("./products.json");
+    const response = await fetch("/api/products");
     if (!response.ok) {
-      throw new Error(`Failed to fetch products.json (HTTP ${response.status})`);
+      throw new Error(`Failed to fetch products (HTTP ${response.status})`);
     }
     productsCatalog = await response.json();
     renderCatalog(productsCatalog);
@@ -205,7 +205,7 @@ const loadProducts = async () => {
     console.error("Error loading products:", error);
     categoryContainers.forEach((container) => {
       container.innerHTML =
-        '<div class="col-12"><p class="text-danger">Unable to load products. Please open this page using a local server (e.g., Live Server).</p></div>';
+        '<div class="col-12"><p class="text-danger">Unable to load products. Check that the server is running.</p></div>';
     });
   }
 };

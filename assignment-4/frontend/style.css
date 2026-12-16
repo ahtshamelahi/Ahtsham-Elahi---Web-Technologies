@@ -918,3 +918,7 @@ body:has(.pd:target)>*:not(.pd:target) {
         justify-content: space-between;
     }
 }
+#auth-link {
+  font-size: 14px;
+  color: inherit;
+}
