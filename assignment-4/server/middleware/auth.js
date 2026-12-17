@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-// Custom middleware: only allows requests that carry a valid token
+// Custom middleware ---- only allows requests that carry a valid token
 module.exports = (req, res, next) => {
   const [type, token] = (req.headers.authorization || "").split(" ");
   if (type !== "Bearer" || !token) {

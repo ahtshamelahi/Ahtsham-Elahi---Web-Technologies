@@ -918,7 +918,57 @@ body:has(.pd:target)>*:not(.pd:target) {
         justify-content: space-between;
     }
 }
-#auth-link {
-  font-size: 14px;
-  color: inherit;
+
+/* Header alignment (overrides Bootstrap's .navbar) */
+.main-header {
+    padding: 0 32px;
+    gap: 24px;
+}
+
+.main-header .navbar {
+    flex-wrap: nowrap;
+    justify-content: center;
+    padding: 0;
+    gap: 22px;
+}
+
+.main-header .navbar a {
+    font-size: 15px;
+}
+
+.header-icons {
+    gap: 22px;
+}
+
+.header-icons #auth-link {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Keeps the banner below the sticky header when "Home" is clicked */
+.hero-banner {
+    scroll-margin-top: 60px;
+}
+
+/* Smaller screens: menu moves to its own scrollable row */
+@media (max-width: 1200px) {
+    .main-header {
+        height: auto;
+        min-height: 60px;
+        flex-wrap: wrap;
+        padding: 10px 20px;
+        row-gap: 8px;
+    }
+
+    .main-header .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: safe center;
+        overflow-x: auto;
+    }
+
+    .hero-banner,
+    .products-section {
+        scroll-margin-top: 110px;
+    }
 }
