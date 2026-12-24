@@ -1,0 +1,16 @@
+{
+  "name": "zerolifestyle",
+  "version": "1.0.0",
+  "description": "ZeroLifeStyle shop",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "mongoose": "^8.8.4"
+  }
+}
