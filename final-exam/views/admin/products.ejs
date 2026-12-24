@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+
+<section class="admin-section container-fluid">
+    <div class="admin-panel admin-panel-wide">
+        <div class="admin-toolbar">
+            <h1 class="section-title">Admin products</h1>
+            <div class="admin-toolbar-actions">
+                <a href="/admin/products/new" class="view-all-btn">Add product</a>
+                <% if (isAdmin) { %>
+                    <form method="post" action="/admin/logout">
+                        <button type="submit" class="view-all-btn admin-logout-btn">Logout</button>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (success && success.length) { %>
+            <% success.forEach(function (msg) { %>
+                <p class="admin-alert admin-alert-success"><%= msg %></p>
+            <% }) %>
+        <% } %>
+
+        <% if (!products.length) { %>
+            <p class="admin-note">No products yet. Add one to get started.</p>
+        <% } else { %>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(function (product) { %>
+                            <tr>
+                                <td><%= product.name %></td>
+                                <td>Rs.<%= Number(product.price).toFixed(2) %></td>
+                                <td><%= product.category %></td>
+                                <td><%= product.stock %></td>
+                                <td class="admin-actions">
+                                    <a href="/admin/products/<%= product._id %>/edit" class="admin-link">Edit</a>
+                                    <form method="post" action="/admin/products/<%= product._id %>/delete">
+                                        <button type="submit" class="admin-delete-btn">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

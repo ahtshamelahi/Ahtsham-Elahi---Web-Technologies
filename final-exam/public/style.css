@@ -710,3 +710,149 @@ body:has(.pd:target)>*:not(.pd:target) {
         left: 32px;
     }
 }
+
+.admin-section {
+    padding: 48px 24px 80px;
+    min-height: 50vh;
+}
+
+.admin-panel {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.admin-panel-wide {
+    max-width: 960px;
+}
+
+.admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admin-toolbar .section-title {
+    margin-bottom: 0;
+}
+
+.admin-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-form label {
+    font-weight: 600;
+    color: #111744;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+.admin-form button,
+.admin-toolbar .view-all-btn,
+.admin-logout-btn {
+    border: none;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.admin-logout-btn {
+    background-color: #444;
+}
+
+.admin-alert {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.admin-alert-error {
+    background: #fdecea;
+    color: #c62828;
+}
+
+.admin-alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.admin-error-list {
+    list-style: disc;
+    padding-left: 22px;
+}
+
+.admin-note {
+    color: #555;
+    margin-top: 8px;
+}
+
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.admin-table th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-link {
+    color: #111744;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-link:hover {
+    text-decoration: underline;
+}
+
+.admin-delete-btn {
+    border: none;
+    background: transparent;
+    color: #c62828;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}

@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<section class="admin-section container-fluid">
+    <div class="admin-panel">
+        <h1 class="section-title">Admin login</h1>
+
+        <% if (error) { %>
+            <p class="admin-alert admin-alert-error"><%= error %></p>
+        <% } %>
+
+        <form class="admin-form" method="post" action="/admin/login">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required autocomplete="current-password">
+            <button type="submit" class="view-all-btn">Log in</button>
+        </form>
+    </div>
+</section>
+
+<%- include('../partials/footer') %>
