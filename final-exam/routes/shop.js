@@ -17,7 +17,7 @@ function buildQueryString(params, page) {
   if (params.category) search.set('category', params.category);
   if (params.sort) search.set('sort', params.sort);
   search.set('page', String(page));
-  return '/?' + search.toString();
+  return '/?' + search.toString() + '#products';
 }
 
 router.get('/', async (req, res, next) => {
