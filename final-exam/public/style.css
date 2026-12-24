@@ -144,6 +144,13 @@ html {
     scroll-margin-top: 80px;
 }
 
+.empty-products {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    padding: 48px 16px;
+}
+
 .section-header {
     display: flex;
     align-items: center;
