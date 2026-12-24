@@ -14,6 +14,21 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', require('./routes/shop'));
 
+app.use((req, res) => {
+  res.status(404).render('404', {
+    title: 'Page not found',
+    message: 'Page not found'
+  });
+});
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  if (res.headersSent) {
+    return next(err);
+  }
+  res.status(500).render('500', { title: 'Server error' });
+});
+
 const mongoUri = process.env.MONGO_URI;
 if (!mongoUri) {
   console.error('MONGO_URI is missing from .env');

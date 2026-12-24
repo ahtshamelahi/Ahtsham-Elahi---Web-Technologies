@@ -151,6 +151,112 @@ html {
     padding: 48px 16px;
 }
 
+.shop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.shop-filters input,
+.shop-filters select {
+    padding: 8px 12px;
+    border: 1px solid #e7d8f5;
+    border-radius: 999px;
+    font-size: 14px;
+    min-width: 160px;
+}
+
+.shop-filters button {
+    border: none;
+    cursor: pointer;
+}
+
+.showing-count {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.stock-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.stock-label.low {
+    color: #e6a100;
+}
+
+.stock-label.out {
+    color: #e53935;
+}
+
+.pagination-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+    margin: 36px 0 8px;
+}
+
+.pagination-nav a,
+.pagination-nav span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #e7d8f5;
+    color: #111;
+}
+
+.pagination-nav a:hover {
+    background: #111;
+    color: #fff;
+}
+
+.pagination-nav .current {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+}
+
+.pagination-nav .disabled {
+    color: #999;
+}
+
+.error-page {
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 60px 20px;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.error-page h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #111;
+    margin: 0;
+}
+
+.error-page p {
+    color: #555;
+    margin: 0;
+}
+
 .section-header {
     display: flex;
     align-items: center;

@@ -9,8 +9,26 @@
         <h2 class="section-title">Shop</h2>
     </div>
 
-    <% if (products.length === 0) { %>
-        <p class="empty-products">No products available</p>
+    <form class="shop-filters" method="get" action="/">
+        <input type="search" name="q" value="<%= q %>" placeholder="Search products">
+        <select name="category">
+            <option value="">All categories</option>
+            <% categories.forEach(function (cat) { %>
+                <option value="<%= cat %>" <%= cat === category ? 'selected' : '' %>><%= cat %></option>
+            <% }) %>
+        </select>
+        <select name="sort">
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest</option>
+            <option value="price_asc" <%= sort === 'price_asc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: high to low</option>
+        </select>
+        <button type="submit" class="view-all-btn">Search</button>
+    </form>
+
+    <p class="showing-count">Showing <%= showing %> of <%= total %> products</p>
+
+    <% if (total === 0) { %>
+        <p class="empty-products"><%= q || category ? 'No products match your search' : 'No products available' %></p>
     <% } else { %>
         <div class="row g-4">
             <% products.forEach(function (product) { %>
@@ -23,6 +41,11 @@
                         <div class="card-info">
                             <div class="card-title-row">
                                 <h3 class="product-name"><%= product.name %></h3>
+                                <% if (product.stock === 0) { %>
+                                    <span class="stock-label out">Out of stock</span>
+                                <% } else if (product.stock < lowStock) { %>
+                                    <span class="stock-label low">Low stock</span>
+                                <% } %>
                             </div>
                             <p class="tagline"><%= product.description %></p>
                             <div class="price-action-row">
@@ -36,6 +59,28 @@
                 </div>
             <% }) %>
         </div>
+
+        <nav class="pagination-nav" aria-label="Product pages">
+            <% if (page > 1) { %>
+                <a href="<%= pageUrl(page - 1) %>">Previous</a>
+            <% } else { %>
+                <span class="disabled">Previous</span>
+            <% } %>
+
+            <% for (let i = 1; i <= lastPage; i++) { %>
+                <% if (i === page) { %>
+                    <span class="current"><%= i %></span>
+                <% } else { %>
+                    <a href="<%= pageUrl(i) %>"><%= i %></a>
+                <% } %>
+            <% } %>
+
+            <% if (page < lastPage) { %>
+                <a href="<%= pageUrl(page + 1) %>">Next</a>
+            <% } else { %>
+                <span class="disabled">Next</span>
+            <% } %>
+        </nav>
     <% } %>
 </section>
 
