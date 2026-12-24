@@ -12,7 +12,21 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.render('index', { title: 'ZeroLifeStyle' });
+});
+
+app.get('/products/:id', (req, res) => {
+  res.render('product', {
+    title: 'Luna | ZeroLifeStyle',
+    product: {
+      name: 'Luna',
+      price: 4999,
+      category: 'Smart Watches',
+      image: '/images/watch2.jpg',
+      description: 'Most Popular',
+      stock: 10
+    }
+  });
 });
 
 app.listen(PORT, () => {

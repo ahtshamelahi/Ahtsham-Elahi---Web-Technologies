@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="product-detail">
+    <a href="/" class="pd-back">&#8592; Back</a>
+    <img src="<%= product.image %>" alt="<%= product.name %>">
+    <div class="pd-info">
+        <span class="pd-badge"><%= product.category %></span>
+        <h1><%= product.name %></h1>
+        <p><%= product.description %></p>
+        <div class="pd-price">
+            <span class="current-price">Rs.<%= Number(product.price).toFixed(2) %></span>
+        </div>
+        <p><%= product.stock > 0 ? 'In stock' : 'Out of stock' %></p>
+        <a href="/" class="buy-now-btn">Buy Now</a>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
